@@ -1,7 +1,8 @@
 # Text-Controlled Mobile Robot
 
 **Course:** Augmented and Virtual Reality (code 80459), University of Genoa, a.y. 2026/2027<br>
-**Proposal:** Gaia 1 – Voice-based AI-enhanced HRI (tutor Gaia Lorenzoni)<br>
+**Professor:** Prof. Gianni Vercelli<br>
+**Proposal:** Gaia 1 – Voice-based AI-enhanced HRI<br>
 **Student:** Aleksas Grinevičius<br>
 **Platform:** Godot 4.7.2 + Python 3.12 (Windows 10/11)<br>
 **AI model:** `sentence-transformers/all-MiniLM-L6-v2`, runs locally on the CPU
