@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.godot/
+
+# Personal study notes (Lithuanian), not part of the submission
+PAAISKINIMAS.md

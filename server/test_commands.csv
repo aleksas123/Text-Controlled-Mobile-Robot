@@ -1,0 +1,40 @@
+text,waiting_for_answer,expected_outcome,expected_action
+move forward 4 metres,no,act,move_forward
+drive ahead three meters,no,act,move_forward
+go straight for 2 m,no,act,move_forward
+please roll forward five metres,no,act,move_forward
+move back 1 metre,no,act,move_backward
+reverse two meters,no,act,move_backward
+drive backwards 3 m,no,act,move_backward
+turn left now,no,act,turn_left
+please turn to your left,no,act,turn_left
+turn right please,no,act,turn_right
+rotate to the right,no,act,turn_right
+go to the table,no,act,go_to
+can you drive to the exit,no,act,go_to
+please head to the charger,no,act,go_to
+go and charge at the charging station,no,act,go_to
+set your speed to 0.8,no,act,set_speed
+change the speed to 0.3 m/s,no,act,set_speed
+halt now,no,act,stop
+stop right there,no,act,stop
+go back to where you started,no,confirm,return_to_start
+return to your start position,no,confirm,return_to_start
+move forward,no,clarify,
+go backward,no,clarify,
+change the speed,no,clarify,
+move forward 50 metres,no,impossible,
+set the speed to 5,no,impossible,
+can you fly to the ceiling,no,impossible,
+jump over that box,no,impossible,
+lift the box,no,impossible,
+what is the weather tomorrow,no,refuse,
+tell me a joke,no,refuse,
+what is the capital of France,no,refuse,
+play some music,no,refuse,
+what time is it,no,refuse,
+I like pizza,no,refuse,
+yes do it,yes,yes,
+sure,yes,yes,
+no thanks,yes,no,
+cancel that,yes,no,
