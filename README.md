@@ -43,17 +43,17 @@ The AI model (about 90 MB) is downloaded automatically the first time the server
 1. Start the AI server: double-click `server/run_server.bat` and wait for `Application startup complete`.
 2. Start the robot: double-click `run_robot.bat`, or open `godot/project.godot` in Godot and press **F5**.
 3. Type commands in the chat, for example:
-   `move forward 8 metres` → `yes` → `turn left` → `go to the table` → `fly up` → `go back to the start` → `yes`
+   `set the speed to 1` → `move forward 8 metres` → `yes` → `what can you do` → `patrol the room` → `yes` → `fly up` → `dance`
 
 ## 3. Project Structure
 
 | Path | What it does |
 |---|---|
-| `server/actions.py` | Action catalogue: 8 actions with ids, parameters and example sentences; yes/no and "cannot do" examples |
+| `server/actions.py` | Action catalogue: 12 actions with ids, parameters and example sentences; yes/no and "cannot do" examples |
 | `server/brain.py` | `decide(text)`: embedding similarity, thresholds, direction words, parameter extraction → decision |
 | `server/server.py` | FastAPI server with one endpoint, `POST /command` |
 | `server/evaluate.py` | Runs `test_commands.csv` and prints the evaluation metrics |
-| `server/test_commands.csv` | 39 test commands with the expected outcome |
+| `server/test_commands.csv` | 51 test commands with the expected outcome |
 | `godot/main.gd` | Room data, chat window, HTTP requests, dispatcher, operator questions, status light |
 | `godot/room.gd` | Floor, walls, 3D models, labels, camera, light and the path dots |
 | `godot/robot.gd` | Robot body (wheels, status light), movement on a 1 m grid, obstacle checks, BFS path finding |
@@ -80,7 +80,8 @@ The server answers every request with one **outcome**:
 | `yes` / `no` | the operator answers the robot's question | the waiting action is done or cancelled |
 
 **Actions:** `move_forward(distance)`, `move_backward(distance)`, `turn_left`, `turn_right`,
-`go_to(table | door | charger)`, `set_speed(value)`, `stop`, `return_to_start` (needs confirmation).
+`turn_around`, `go_to(table | door | charger)`, `set_speed(value)`, `stop`, `return_to_start` (needs confirmation),
+`patrol` (visits every place, needs confirmation), `dance`, `help` (lists what the robot can do).
 
 The room is a grid of 10 × 8 cells of 1 m. Before every step the robot checks the next cell, so it stops in front
 of obstacles and walls. A breadth-first search finds the way around an obstacle; the yellow dots show it.
@@ -97,14 +98,16 @@ cd server
 
 | Metric | Result |
 |---|---|
-| Correct answers | 37 / 39 (95%) |
+| Correct answers | 47 / 51 (92%) |
 | Out-of-scope requests acted on | 0 / 6 |
-| In-scope requests wrongly refused | 0 / 33 |
-| Average response time (CPU) | about 32 ms |
+| In-scope requests wrongly refused | 0 / 45 |
+| Response time (CPU) | below 50 ms |
 
-Both failures are safe: the robot asked for clarification instead of acting.
+All four failures are safe: the robot asked for clarification instead of acting.
 - *"can you drive to the exit"* → `clarify` (score 0.50): the word "exit" is not in the examples.
-- *"play some music"* → `clarify` instead of `refuse` (score 0.37).
+- *"make a U-turn"* → `clarify` (score 0.68): "turn right" is almost as similar as "turn around".
+- *"face the other way"* → `clarify` (score 0.52): just below the limit of 0.55.
+- *"play some music"* → `clarify` instead of `refuse` (score 0.48): the robot asks if "dance" was meant.
 
 A finding for the report: the embedding model sees *"turn left"* and *"turn right"* (and *"move forward"* /
 *"move back"*) as almost the same sentence, so the direction word in the text decides between them

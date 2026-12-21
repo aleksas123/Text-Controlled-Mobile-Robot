@@ -12,6 +12,7 @@ var speed = 0.5            # metres per second
 var angle = 0.0            # rotation around the vertical axis, in radians
 var busy = false           # true while the robot is driving
 var stop_requested = false # set to true by the "stop" command
+var dancing = false        # true while dancing (the robot then changes its own light)
 
 var room_size = Vector2i(10, 8)
 var obstacles = {}         # cell -> name ("box", "table", ...), given by main.gd
@@ -160,6 +161,26 @@ func face(new_direction: int) -> void:
 		difference = -1
 	if difference != 0:
 		await turn(difference)
+
+
+## Turns left and right, then all the way round, with a new light colour for every move.
+## The turns add up to one full circle, so the robot ends facing the same way as before.
+func dance() -> String:
+	var turns = [1, -2, 2, -2, 1, 4]  # quarter turns: + is right, - is left
+	var colors = [Color.RED, Color.YELLOW, Color.GREEN, Color.CYAN, Color.BLUE, Color.MAGENTA]
+	busy = true
+	dancing = true
+	stop_requested = false
+	var result = "done"
+	for i in turns.size():
+		if stop_requested:
+			result = "stopped"
+			break
+		set_light(colors[i])
+		await turn(turns[i])
+	dancing = false
+	busy = false
+	return result
 
 
 ## Drives the robot to the next cell. It takes 1 metre / speed seconds.

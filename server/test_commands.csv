@@ -38,3 +38,15 @@ yes do it,yes,yes,
 sure,yes,yes,
 no thanks,yes,no,
 cancel that,yes,no,
+turn around please,no,act,turn_around
+make a U-turn,no,act,turn_around
+face the other way,no,act,turn_around
+go on a patrol,no,confirm,patrol
+check every place in the room,no,confirm,patrol
+can you patrol around,no,confirm,patrol
+do a little dance,no,act,dance
+dance for me please,no,act,dance
+show me your dance moves,no,act,dance
+what are you able to do,no,act,help
+which commands do you know,no,act,help
+help me,no,act,help

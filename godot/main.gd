@@ -65,7 +65,9 @@ func _process(_delta: float) -> void:
 		robot.cell.x, robot.cell.y, robot.DIRECTION_NAMES[robot.direction], robot.speed]
 
 	# Status light: yellow = driving, red = waiting for the operator's answer, green = ready
-	if robot.busy:
+	if robot.dancing:
+		pass  # the robot changes its own light while it dances
+	elif robot.busy:
 		robot.set_light(Color.YELLOW)
 	elif not pending.is_empty():
 		robot.set_light(Color.RED)
@@ -125,6 +127,8 @@ func run_action(action: String, params: Dictionary) -> void:
 	if action == "stop":
 		robot.stop_requested = true
 		return
+	if action == "help":
+		return  # the answer from the server already lists the actions
 	if robot.busy:
 		say("I'm still moving. Say 'stop' first.")
 		return
@@ -138,12 +142,19 @@ func run_action(action: String, params: Dictionary) -> void:
 			await robot.turn(-1)
 		"turn_right":
 			await robot.turn(1)
+		"turn_around":
+			await robot.turn(2)
 		"set_speed":
 			robot.speed = float(params["value"])
 		"go_to":
 			await go_to(places[params["target"]], params["target"])
 		"return_to_start":
 			await go_to(START_CELL, "start")
+		"patrol":
+			await patrol()
+		"dance":
+			var result = await robot.dance()
+			say("Stopped." if result == "stopped" else "Done.")
 		"follow_path":
 			await follow(params["path"])
 
@@ -186,6 +197,24 @@ func go_to(goal: Vector2i, place: String) -> void:
 		say("I can't reach the %s, the way is blocked." % place)
 		return
 	await follow(path)
+
+
+## Visits every place in the room, one after another.
+func patrol() -> void:
+	for place in places:
+		if robot.cell != places[place]:
+			var path = robot.find_path(places[place])
+			if path.is_empty():
+				say("I can't reach the %s, the way is blocked." % place)
+				continue  # try the next place
+			room.show_path(path)
+			var result = await robot.follow_path(path)
+			room.clear_path()
+			if result == "stopped":
+				say("Stopped. The patrol is cancelled.")
+				return
+		say("I'm at the %s." % place)
+	say("Patrol finished.")
 
 
 ## Follows a path and shows it with yellow dots while driving.

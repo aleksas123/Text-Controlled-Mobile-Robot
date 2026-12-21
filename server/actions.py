@@ -125,6 +125,61 @@ ACTIONS = [
         "params": [],
         "needs_confirmation": True,
     },
+    {
+        "id": "turn_around",
+        "description": "turn around",
+        "say": "OK, turning around.",
+        "examples": [
+            "turn around",
+            "rotate 180 degrees",
+            "do a half turn",
+            "look behind you",
+            "turn to the opposite direction",
+        ],
+        "params": [],
+        "needs_confirmation": False,
+    },
+    {
+        "id": "patrol",
+        "description": "patrol the room",
+        "say": "I will visit the table, the door and the charger. Are you sure?",
+        "examples": [
+            "patrol the room",
+            "start the patrol",
+            "visit all the places",
+            "make a tour of the room",
+            "inspect the whole room",
+        ],
+        "params": [],
+        "needs_confirmation": True,
+    },
+    {
+        "id": "dance",
+        "description": "dance",
+        "say": "OK, watch me dance!",
+        "examples": [
+            "dance",
+            "start dancing",
+            "can you dance",
+            "show me a dance",
+        ],
+        "params": [],
+        "needs_confirmation": False,
+    },
+    {
+        "id": "help",
+        "description": "tell you what I can do",
+        "say": "I can move forward or backward, turn left, right or around, go to the table, door or charger, "
+               "change my speed, patrol the room, dance, go back to the start and stop.",
+        "examples": [
+            "what can you do",
+            "help",
+            "list your commands",
+            "what are your actions",
+        ],
+        "params": [],
+        "needs_confirmation": False,
+    },
 ]
 
 # Answers to a question the robot asked ("Should I go around it?")
